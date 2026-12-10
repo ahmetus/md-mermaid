@@ -76,7 +76,8 @@ def render_mmd(
     if scale is not None:
         cmd += ["--scale", str(scale)]
     if width is not None:
-        cmd += ["--width", str(width)]
+        # Mermaid CLI 12 uses --size for the maximum diagram dimension.
+        cmd += ["--size", str(width)]
     if puppeteer_config is not None:
         cmd += ["-p", str(puppeteer_config)]
     completed = subprocess.run(cmd, capture_output=True, text=True)
